@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stellar-agent-escrow"
+version = "0.2.0"
+description = "Deterministic agent escrow state machine, ClaimableBalance predicate engine, Horizon verifier, and zero-key HTML audit dashboard for Stellar."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27.0",
+    "stellar-sdk>=11.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+stellar-agent-escrow = "stellar_agent_escrow.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["stellar_agent_escrow*"]

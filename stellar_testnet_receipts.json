@@ -1,0 +1,61 @@
+{
+  "network": "Stellar Testnet",
+  "horizon_url": "https://horizon-testnet.stellar.org",
+  "timestamp_utc": "2026-12-16T15:05:34.960122+00:00",
+  "accounts": {
+    "client_public": "GCQVBHDVCRHI33R3UFRW6IY5IEE3UN2L7EYECXBWTRQZT5M25JMR5YHN",
+    "agent_public": "GAMZCEYMYKBALT7BOW2XP4WFDYI5CBG3SRYMP4SA3GTFUTPROSMU3CYN",
+    "client_balance_before_xlm": "10000.0000000",
+    "client_balance_after_xlm": "9974.9999700",
+    "agent_balance_before_xlm": "10000.0000000",
+    "agent_balance_after_xlm": "10024.9999900"
+  },
+  "transactions": {
+    "friendbot_client": {
+      "account": "GCQVBHDVCRHI33R3UFRW6IY5IEE3UN2L7EYECXBWTRQZT5M25JMR5YHN",
+      "tx_hash": "cba3a8b49721972b0dabf4534dcbc2a7222cea68f1c0df703eac3271f3ca3176",
+      "ledger": null,
+      "horizon_tx_url": "https://horizon-testnet.stellar.org/transactions/cba3a8b49721972b0dabf4534dcbc2a7222cea68f1c0df703eac3271f3ca3176",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/cba3a8b49721972b0dabf4534dcbc2a7222cea68f1c0df703eac3271f3ca3176"
+    },
+    "friendbot_agent": {
+      "account": "GAMZCEYMYKBALT7BOW2XP4WFDYI5CBG3SRYMP4SA3GTFUTPROSMU3CYN",
+      "tx_hash": "5af38588e994a0e5c14007a1913d5974e5f83d43996c552896488318bde8cd46",
+      "ledger": null,
+      "horizon_tx_url": "https://horizon-testnet.stellar.org/transactions/5af38588e994a0e5c14007a1913d5974e5f83d43996c552896488318bde8cd46",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/5af38588e994a0e5c14007a1913d5974e5f83d43996c552896488318bde8cd46"
+    },
+    "escrow_fund": {
+      "amount_xlm": "25.0000000",
+      "balance_id": "00000000d945d4c751c63ae1d6f66b679b6521874a8ac703fc2c6865b205a7b3d01caf4e",
+      "tx_hash": "e9fa6195980bc0c0944ebbea3a78f0944072bce229763a516c8b380e7af9157a",
+      "ledger": 6281973,
+      "horizon_tx_url": "https://horizon-testnet.stellar.org/transactions/e9fa6195980bc0c0944ebbea3a78f0944072bce229763a516c8b380e7af9157a",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/e9fa6195980bc0c0944ebbea3a78f0944072bce229763a516c8b380e7af9157a"
+    },
+    "escrow_release": {
+      "amount_xlm": "25.0000000",
+      "balance_id": "00000000d945d4c751c63ae1d6f66b679b6521874a8ac703fc2c6865b205a7b3d01caf4e",
+      "tx_hash": "47212cf7e3ba4d61ec3c0d13f8d1e36ec5f18be54c5af018b9a7c7f5bd2962ef",
+      "ledger": 6281974,
+      "horizon_tx_url": "https://horizon-testnet.stellar.org/transactions/47212cf7e3ba4d61ec3c0d13f8d1e36ec5f18be54c5af018b9a7c7f5bd2962ef",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/47212cf7e3ba4d61ec3c0d13f8d1e36ec5f18be54c5af018b9a7c7f5bd2962ef"
+    },
+    "escrow_refund_lock": {
+      "amount_xlm": "10.0000000",
+      "balance_id": "0000000063d1277e754026e32e26c57e1ccd64a9a4de92afbd13adc9f1033999d1f82364",
+      "tx_hash": "2f3b94ef2dfc771de2775d3ddb0cb776db245e9c987c0861a7dc63f773ccde03",
+      "ledger": 6281975,
+      "horizon_tx_url": "https://horizon-testnet.stellar.org/transactions/2f3b94ef2dfc771de2775d3ddb0cb776db245e9c987c0861a7dc63f773ccde03",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/2f3b94ef2dfc771de2775d3ddb0cb776db245e9c987c0861a7dc63f773ccde03"
+    },
+    "escrow_refund_claim": {
+      "amount_xlm": "10.0000000",
+      "balance_id": "0000000063d1277e754026e32e26c57e1ccd64a9a4de92afbd13adc9f1033999d1f82364",
+      "tx_hash": "083f4681cf29b302fb3bb1febeee0c73fdf07882a0bd42a64283d5648973c1e9",
+      "ledger": 6281976,
+      "horizon_tx_url": "https://horizon-testnet.stellar.org/transactions/083f4681cf29b302fb3bb1febeee0c73fdf07882a0bd42a64283d5648973c1e9",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/083f4681cf29b302fb3bb1febeee0c73fdf07882a0bd42a64283d5648973c1e9"
+    }
+  }
+}

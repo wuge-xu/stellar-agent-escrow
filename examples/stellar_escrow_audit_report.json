@@ -1,0 +1,254 @@
+{
+  "valid": true,
+  "network": "Stellar Testnet",
+  "horizon_url": "https://horizon-testnet.stellar.org",
+  "timestamp_utc": "2026-12-16T15:05:34.960122+00:00",
+  "passed_checks": 8,
+  "total_checks": 8,
+  "checks": [
+    {
+      "name": "zero_secret_leakage",
+      "passed": true,
+      "detail": "No Stellar S... secret seeds found in receipt payload",
+      "severity": "info"
+    },
+    {
+      "name": "schema_top_level",
+      "passed": true,
+      "detail": "Top-level network, horizon_url, accounts, and transactions present",
+      "severity": "info"
+    },
+    {
+      "name": "public_key_strkey",
+      "passed": true,
+      "detail": "Valid distinct Ed25519 public keys (GCQVBHDV... / GAMZCEYM...)",
+      "severity": "info"
+    },
+    {
+      "name": "transaction_hashes_and_urls",
+      "passed": true,
+      "detail": "All 6 transactions have valid 64-hex hashes and Horizon/Explorer URLs",
+      "severity": "info"
+    },
+    {
+      "name": "claimable_balance_linkage",
+      "passed": true,
+      "detail": "ClaimableBalance IDs verified & linked (release=00000000d945d4c7..., refund=0000000063d1277e...)",
+      "severity": "info"
+    },
+    {
+      "name": "ledger_monotonicity",
+      "passed": true,
+      "detail": "Monotonic escrow ledger sequence: escrow_fund@6281973 -> escrow_release@6281974 -> escrow_refund_lock@6281975 -> escrow_refund_claim@6281976",
+      "severity": "info"
+    },
+    {
+      "name": "stroop_balance_conservation",
+      "passed": true,
+      "detail": "Stroop conservation verified: client delta -25.0000300 XLM (-25.0000000 escrow - 0.0000300 fees), agent delta +24.9999900 XLM (+25.0000000 escrow - 0.0000100 fee)",
+      "severity": "info"
+    },
+    {
+      "name": "state_machine_reconstruction",
+      "passed": true,
+      "detail": "Reconstructed 2 terminal escrow contracts: escrow-release-25xlm=RELEASED, escrow-refund-10xlm=REFUNDED",
+      "severity": "info"
+    }
+  ],
+  "summary": {
+    "total_transactions": 6,
+    "client_public": "GCQVBHDVCRHI33R3UFRW6IY5IEE3UN2L7EYECXBWTRQZT5M25JMR5YHN",
+    "agent_public": "GAMZCEYMYKBALT7BOW2XP4WFDYI5CBG3SRYMP4SA3GTFUTPROSMU3CYN",
+    "client_balance_before_xlm": "10000.0000000",
+    "client_balance_after_xlm": "9974.9999700",
+    "agent_balance_before_xlm": "10000.0000000",
+    "agent_balance_after_xlm": "10024.9999900",
+    "escrow_released_xlm": "25.0000000",
+    "escrow_refunded_xlm": "10.0000000",
+    "client_net_delta_xlm": "-25.0000300",
+    "agent_net_delta_xlm": "24.9999900",
+    "client_fees_xlm": "0.0000300",
+    "agent_fees_xlm": "0.0000100"
+  },
+  "transactions": [
+    {
+      "step": "friendbot_client",
+      "tx_hash": "cba3a8b49721972b0dabf4534dcbc2a7222cea68f1c0df703eac3271f3ca3176",
+      "ledger": null,
+      "amount_xlm": "10000.0000000",
+      "balance_id": null,
+      "balance_strkey": null,
+      "horizon_tx_url": "https://horizon-testnet.stellar.org/transactions/cba3a8b49721972b0dabf4534dcbc2a7222cea68f1c0df703eac3271f3ca3176",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/cba3a8b49721972b0dabf4534dcbc2a7222cea68f1c0df703eac3271f3ca3176"
+    },
+    {
+      "step": "friendbot_agent",
+      "tx_hash": "5af38588e994a0e5c14007a1913d5974e5f83d43996c552896488318bde8cd46",
+      "ledger": null,
+      "amount_xlm": "10000.0000000",
+      "balance_id": null,
+      "balance_strkey": null,
+      "horizon_tx_url": "https://horizon-testnet.stellar.org/transactions/5af38588e994a0e5c14007a1913d5974e5f83d43996c552896488318bde8cd46",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/5af38588e994a0e5c14007a1913d5974e5f83d43996c552896488318bde8cd46"
+    },
+    {
+      "step": "escrow_fund",
+      "tx_hash": "e9fa6195980bc0c0944ebbea3a78f0944072bce229763a516c8b380e7af9157a",
+      "ledger": 6281973,
+      "amount_xlm": "25.0000000",
+      "balance_id": "00000000d945d4c751c63ae1d6f66b679b6521874a8ac703fc2c6865b205a7b3d01caf4e",
+      "balance_strkey": "BAANSROUY5I4MOXB233GWZ43MUQYOSUKY4B7YLDIMWZALJ5T2AOK6TU4LQ",
+      "horizon_tx_url": "https://horizon-testnet.stellar.org/transactions/e9fa6195980bc0c0944ebbea3a78f0944072bce229763a516c8b380e7af9157a",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/e9fa6195980bc0c0944ebbea3a78f0944072bce229763a516c8b380e7af9157a"
+    },
+    {
+      "step": "escrow_release",
+      "tx_hash": "47212cf7e3ba4d61ec3c0d13f8d1e36ec5f18be54c5af018b9a7c7f5bd2962ef",
+      "ledger": 6281974,
+      "amount_xlm": "25.0000000",
+      "balance_id": "00000000d945d4c751c63ae1d6f66b679b6521874a8ac703fc2c6865b205a7b3d01caf4e",
+      "balance_strkey": "BAANSROUY5I4MOXB233GWZ43MUQYOSUKY4B7YLDIMWZALJ5T2AOK6TU4LQ",
+      "horizon_tx_url": "https://horizon-testnet.stellar.org/transactions/47212cf7e3ba4d61ec3c0d13f8d1e36ec5f18be54c5af018b9a7c7f5bd2962ef",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/47212cf7e3ba4d61ec3c0d13f8d1e36ec5f18be54c5af018b9a7c7f5bd2962ef"
+    },
+    {
+      "step": "escrow_refund_lock",
+      "tx_hash": "2f3b94ef2dfc771de2775d3ddb0cb776db245e9c987c0861a7dc63f773ccde03",
+      "ledger": 6281975,
+      "amount_xlm": "10.0000000",
+      "balance_id": "0000000063d1277e754026e32e26c57e1ccd64a9a4de92afbd13adc9f1033999d1f82364",
+      "balance_strkey": "BAAGHUJHPZ2UAJXDFYTMK7Q4ZVSKTJG6SKX32E5NZHYQGOMZ2H4CGZEKKA",
+      "horizon_tx_url": "https://horizon-testnet.stellar.org/transactions/2f3b94ef2dfc771de2775d3ddb0cb776db245e9c987c0861a7dc63f773ccde03",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/2f3b94ef2dfc771de2775d3ddb0cb776db245e9c987c0861a7dc63f773ccde03"
+    },
+    {
+      "step": "escrow_refund_claim",
+      "tx_hash": "083f4681cf29b302fb3bb1febeee0c73fdf07882a0bd42a64283d5648973c1e9",
+      "ledger": 6281976,
+      "amount_xlm": "10.0000000",
+      "balance_id": "0000000063d1277e754026e32e26c57e1ccd64a9a4de92afbd13adc9f1033999d1f82364",
+      "balance_strkey": "BAAGHUJHPZ2UAJXDFYTMK7Q4ZVSKTJG6SKX32E5NZHYQGOMZ2H4CGZEKKA",
+      "horizon_tx_url": "https://horizon-testnet.stellar.org/transactions/083f4681cf29b302fb3bb1febeee0c73fdf07882a0bd42a64283d5648973c1e9",
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/083f4681cf29b302fb3bb1febeee0c73fdf07882a0bd42a64283d5648973c1e9"
+    }
+  ],
+  "escrows": [
+    {
+      "escrow_id": "escrow-release-25xlm",
+      "client_public": "GCQVBHDVCRHI33R3UFRW6IY5IEE3UN2L7EYECXBWTRQZT5M25JMR5YHN",
+      "agent_public": "GAMZCEYMYKBALT7BOW2XP4WFDYI5CBG3SRYMP4SA3GTFUTPROSMU3CYN",
+      "amount_xlm": "25.0000000",
+      "asset_code": "XLM",
+      "timeout_seconds": 3600,
+      "created_at_utc": "2026-12-16T15:05:34.960122+00:00",
+      "state": "RELEASED",
+      "balance_id": "00000000d945d4c751c63ae1d6f66b679b6521874a8ac703fc2c6865b205a7b3d01caf4e",
+      "funded_at_utc": "2026-12-16T15:05:34.960122+00:00",
+      "proof_digest": "horizon-tx:47212cf7e3ba4d61",
+      "dispute_reason": null,
+      "resolution_note": null,
+      "history": [
+        {
+          "seq": 1,
+          "from_state": "PENDING",
+          "to_state": "FUNDED",
+          "actor": "GCQVBHDVCRHI33R3UFRW6IY5IEE3UN2L7EYECXBWTRQZT5M25JMR5YHN",
+          "action": "FUND",
+          "timestamp_utc": "2026-12-16T15:05:34.960122+00:00",
+          "tx_hash": "e9fa6195980bc0c0944ebbea3a78f0944072bce229763a516c8b380e7af9157a",
+          "note": "Funded on ledger 6281973",
+          "metadata": {
+            "balance_id": "00000000d945d4c751c63ae1d6f66b679b6521874a8ac703fc2c6865b205a7b3d01caf4e",
+            "amount_xlm": "25.0000000"
+          }
+        },
+        {
+          "seq": 2,
+          "from_state": "FUNDED",
+          "to_state": "VERIFIED",
+          "actor": "GCQVBHDVCRHI33R3UFRW6IY5IEE3UN2L7EYECXBWTRQZT5M25JMR5YHN",
+          "action": "VERIFY",
+          "timestamp_utc": "2026-12-16T15:05:34.960122+00:00",
+          "tx_hash": null,
+          "note": "Agent deliverable verified before ClaimClaimableBalance",
+          "metadata": {
+            "proof_digest": "horizon-tx:47212cf7e3ba4d61"
+          }
+        },
+        {
+          "seq": 3,
+          "from_state": "VERIFIED",
+          "to_state": "RELEASED",
+          "actor": "GAMZCEYMYKBALT7BOW2XP4WFDYI5CBG3SRYMP4SA3GTFUTPROSMU3CYN",
+          "action": "RELEASE",
+          "timestamp_utc": "2026-12-16T15:05:34.960122+00:00",
+          "tx_hash": "47212cf7e3ba4d61ec3c0d13f8d1e36ec5f18be54c5af018b9a7c7f5bd2962ef",
+          "note": "Claimed by agent on ledger 6281974",
+          "metadata": {
+            "balance_id": "00000000d945d4c751c63ae1d6f66b679b6521874a8ac703fc2c6865b205a7b3d01caf4e",
+            "amount_xlm": "25.0000000"
+          }
+        }
+      ]
+    },
+    {
+      "escrow_id": "escrow-refund-10xlm",
+      "client_public": "GCQVBHDVCRHI33R3UFRW6IY5IEE3UN2L7EYECXBWTRQZT5M25JMR5YHN",
+      "agent_public": "GAMZCEYMYKBALT7BOW2XP4WFDYI5CBG3SRYMP4SA3GTFUTPROSMU3CYN",
+      "amount_xlm": "10.0000000",
+      "asset_code": "XLM",
+      "timeout_seconds": 3600,
+      "created_at_utc": "2026-12-16T15:05:34.960122+00:00",
+      "state": "REFUNDED",
+      "balance_id": "0000000063d1277e754026e32e26c57e1ccd64a9a4de92afbd13adc9f1033999d1f82364",
+      "funded_at_utc": "2026-12-16T15:05:34.960122+00:00",
+      "proof_digest": null,
+      "dispute_reason": "Task cancelled / expiry fallback triggered",
+      "resolution_note": "Reclaimed by client on ledger 6281976",
+      "history": [
+        {
+          "seq": 1,
+          "from_state": "PENDING",
+          "to_state": "FUNDED",
+          "actor": "GCQVBHDVCRHI33R3UFRW6IY5IEE3UN2L7EYECXBWTRQZT5M25JMR5YHN",
+          "action": "FUND",
+          "timestamp_utc": "2026-12-16T15:05:34.960122+00:00",
+          "tx_hash": "2f3b94ef2dfc771de2775d3ddb0cb776db245e9c987c0861a7dc63f773ccde03",
+          "note": "Refund fallback locked on ledger 6281975",
+          "metadata": {
+            "balance_id": "0000000063d1277e754026e32e26c57e1ccd64a9a4de92afbd13adc9f1033999d1f82364",
+            "amount_xlm": "10.0000000"
+          }
+        },
+        {
+          "seq": 2,
+          "from_state": "FUNDED",
+          "to_state": "DISPUTED",
+          "actor": "GCQVBHDVCRHI33R3UFRW6IY5IEE3UN2L7EYECXBWTRQZT5M25JMR5YHN",
+          "action": "DISPUTE",
+          "timestamp_utc": "2026-12-16T15:05:34.960122+00:00",
+          "tx_hash": null,
+          "note": "Task cancelled / expiry fallback triggered",
+          "metadata": {
+            "reason": "Task cancelled / expiry fallback triggered"
+          }
+        },
+        {
+          "seq": 3,
+          "from_state": "DISPUTED",
+          "to_state": "REFUNDED",
+          "actor": "GCQVBHDVCRHI33R3UFRW6IY5IEE3UN2L7EYECXBWTRQZT5M25JMR5YHN",
+          "action": "REFUND",
+          "timestamp_utc": "2026-12-16T15:05:34.960122+00:00",
+          "tx_hash": "083f4681cf29b302fb3bb1febeee0c73fdf07882a0bd42a64283d5648973c1e9",
+          "note": "Reclaimed by client on ledger 6281976",
+          "metadata": {
+            "balance_id": "0000000063d1277e754026e32e26c57e1ccd64a9a4de92afbd13adc9f1033999d1f82364",
+            "amount_xlm": "10.0000000",
+            "elapsed_seconds": null
+          }
+        }
+      ]
+    }
+  ]
+}

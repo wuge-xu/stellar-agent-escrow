@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stellar Agent Escrow — Audit &amp; Lifecycle Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --subcard: #0f172a;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --purple: #a78bfa;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 20px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 22px 24px;
+      background: linear-gradient(135deg, #0f172a 0%, #111827 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.45rem; color: #f8fafc; }
+    h2 { margin: 0 0 14px; font-size: 1.08rem; color: #f1f5f9; }
+    .meta { color: var(--muted); font-size: 0.88rem; }
+    .badge {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .badge-pass { background: rgba(52, 211, 153, 0.14); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.4); }
+    .badge-fail { background: rgba(248, 113, 113, 0.14); color: var(--red); border: 1px solid rgba(248, 113, 113, 0.4); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.25rem; font-weight: 700; margin-top: 6px; color: #f8fafc; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .subcard {
+      background: var(--subcard);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .subcard-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84rem; }
+    .muted { color: var(--muted); font-size: 0.86rem; }
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .pill-ok { background: rgba(52, 211, 153, 0.16); color: var(--green); }
+    .pill-err { background: rgba(248, 113, 113, 0.16); color: var(--red); }
+    .pill-purple { background: rgba(167, 139, 250, 0.18); color: var(--purple); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    .hash-cell { max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .history-list { list-style: none; padding: 0; margin: 10px 0 0; }
+    .history-list li { padding: 6px 0; border-top: 1px dashed #1e293b; display: flex; flex-direction: column; gap: 2px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 26px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Stellar Agent Escrow — Audit &amp; Lifecycle Dashboard</h1>
+        <div class="meta">
+          Network: <strong>Stellar Testnet</strong> &middot;
+          Horizon: <span class="mono">https://horizon-testnet.stellar.org</span> &middot;
+          Timestamp (UTC): <span class="mono">2026-12-16T15:05:34.960122+00:00</span>
+        </div>
+        <div class="meta">Zero-Key Local Audit: Public keys &amp; Horizon proofs only &mdash; zero secret seeds stored or exposed.</div>
+      </div>
+      <div class="badge badge-pass">VERIFIED &amp; AUDIT PASSED</div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">On-Chain Txs</div>
+        <div class="kpi-value">6</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Escrow Released</div>
+        <div class="kpi-value">25.0000000 XLM</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Escrow Refunded</div>
+        <div class="kpi-value">10.0000000 XLM</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Client Net Delta</div>
+        <div class="kpi-value">-25.0000300 XLM</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Agent Net Delta</div>
+        <div class="kpi-value">+24.9999900 XLM</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Audit Checks</div>
+        <div class="kpi-value">8 / 8</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Deterministic Escrow State Machine Lifecycle</h2>
+      
+<svg viewBox="0 0 880 230" width="100%" height="230" role="img" aria-label="Escrow State Machine Lifecycle">
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-refund" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <!-- Edges -->
+  <line x1="150" y1="65" x2="225" y2="65" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrow-ok)"/>
+  <line x1="365" y1="65" x2="440" y2="65" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrow-ok)"/>
+  <line x1="580" y1="65" x2="665" y2="65" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrow-ok)"/>
+
+  <!-- Dispute / Refund paths -->
+  <path d="M 295 95 L 295 168 L 440 168" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-warn)"/>
+  <path d="M 510 95 L 510 138" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-warn)"/>
+  <line x1="580" y1="168" x2="665" y2="168" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#arrow-refund)"/>
+  <path d="M 580 156 Q 630 120 672 92" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-ok)"/>
+  <path d="M 295 95 Q 350 212 665 184" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="4,4" marker-end="url(#arrow-refund)"/>
+
+  <!-- Nodes -->
+  <rect x="20" y="38" width="130" height="54" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.8"/>
+  <text x="85" y="63" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">PENDING</text>
+  <text x="85" y="80" text-anchor="middle" fill="#94a3b8" font-size="10">Contract Init</text>
+
+  <rect x="230" y="38" width="135" height="54" rx="10" fill="#0f2942" stroke="#38bdf8" stroke-width="2"/>
+  <text x="297" y="63" text-anchor="middle" fill="#bae6fd" font-size="13" font-weight="700">FUNDED</text>
+  <text x="297" y="80" text-anchor="middle" fill="#7dd3fc" font-size="10">ClaimableBalance</text>
+
+  <rect x="445" y="38" width="135" height="54" rx="10" fill="#0f2942" stroke="#38bdf8" stroke-width="2"/>
+  <text x="512" y="63" text-anchor="middle" fill="#bae6fd" font-size="13" font-weight="700">VERIFIED</text>
+  <text x="512" y="80" text-anchor="middle" fill="#7dd3fc" font-size="10">Proof Digest OK</text>
+
+  <rect x="670" y="38" width="170" height="54" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2.2"/>
+  <text x="755" y="63" text-anchor="middle" fill="#d1fae5" font-size="13" font-weight="700">RELEASED</text>
+  <text x="755" y="80" text-anchor="middle" fill="#6ee7b7" font-size="10">Agent Claimed (25 XLM)</text>
+
+  <rect x="445" y="141" width="135" height="54" rx="10" fill="#451a03" stroke="#f59e0b" stroke-width="2"/>
+  <text x="512" y="166" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="700">DISPUTED</text>
+  <text x="512" y="183" text-anchor="middle" fill="#fcd34d" font-size="10">Cancel / Arbiter</text>
+
+  <rect x="670" y="141" width="170" height="54" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-width="2.2"/>
+  <text x="755" y="166" text-anchor="middle" fill="#ede9fe" font-size="13" font-weight="700">REFUNDED</text>
+  <text x="755" y="183" text-anchor="middle" fill="#c4b5fd" font-size="10">Client Reclaimed (10 XLM)</text>
+
+  <!-- Edge Labels -->
+  <text x="188" y="57" text-anchor="middle" fill="#7dd3fc" font-size="10">fund()</text>
+  <text x="403" y="57" text-anchor="middle" fill="#7dd3fc" font-size="10">verify()</text>
+  <text x="622" y="57" text-anchor="middle" fill="#6ee7b7" font-size="10">release()</text>
+  <text x="368" y="161" text-anchor="middle" fill="#fcd34d" font-size="10">dispute()</text>
+  <text x="622" y="161" text-anchor="middle" fill="#c4b5fd" font-size="10">refund()</text>
+  <text x="440" y="216" text-anchor="middle" fill="#c4b5fd" font-size="10">timeout elapsed &gt;= 3600s -> refund()</text>
+</svg>
+
+    </section>
+
+    <section class="card">
+      <h2>Accounts, Stroop Reconciliation &amp; ClaimableBalance Predicates</h2>
+      <div class="grid-2">
+        <div class="subcard">
+          <div class="subcard-head"><strong>Account Balance Reconciliation</strong></div>
+          <p class="muted"><strong>Client:</strong> <span class="mono">GCQVBHDVCRHI33R3UFRW6IY5IEE3UN2L7EYECXBWTRQZT5M25JMR5YHN</span><br/>
+          Before: <span class="mono">10000.0000000 XLM</span> &rarr;
+          After: <span class="mono">9974.9999700 XLM</span>
+          (Fees: <span class="mono">0.0000300 XLM</span>)</p>
+          <p class="muted"><strong>Agent:</strong> <span class="mono">GAMZCEYMYKBALT7BOW2XP4WFDYI5CBG3SRYMP4SA3GTFUTPROSMU3CYN</span><br/>
+          Before: <span class="mono">10000.0000000 XLM</span> &rarr;
+          After: <span class="mono">10024.9999900 XLM</span>
+          (Fee: <span class="mono">0.0000100 XLM</span>)</p>
+        </div>
+        <div class="subcard">
+          <div class="subcard-head"><strong>ClaimableBalance Predicate Policy (Timeout: 3600s)</strong></div>
+          <p class="muted"><strong>Agent Predicate:</strong> <span class="mono">CLAIM_PREDICATE_UNCONDITIONAL</span><br/>
+          XDR: <span class="mono">AAAAAA==</span></p>
+          <p class="muted"><strong>Client Refund Predicate:</strong> <span class="mono">CLAIM_PREDICATE_NOT</span> (Not Before Relative 3600s)<br/>
+          XDR: <span class="mono">AAAAAwAAAAEAAAAFAAAAAAAADhA=</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Reconstructed Escrow Contract Lifecycles</h2>
+      <div class="grid-2">
+        
+            <div class="subcard">
+              <div class="subcard-head">
+                <span class="mono"><strong>escrow-release-25xlm</strong></span>
+                <span class="pill pill-ok">RELEASED</span>
+              </div>
+              <p class="muted">Amount: <strong>25.0000000 XLM</strong>
+                 &middot; Balance ID: <span class="mono">00000000d945d4c751c6...</span></p>
+              <ul class="history-list">
+                
+                <li>
+                  <span class="mono">1. PENDING &rarr; <strong>FUNDED</strong></span>
+                  <span class="muted">[FUND] Funded on ledger 6281973 &middot; <span class="mono">tx:e9fa6195980b...</span></span>
+                </li>
+                
+                <li>
+                  <span class="mono">2. FUNDED &rarr; <strong>VERIFIED</strong></span>
+                  <span class="muted">[VERIFY] Agent deliverable verified before ClaimClaimableBalance</span>
+                </li>
+                
+                <li>
+                  <span class="mono">3. VERIFIED &rarr; <strong>RELEASED</strong></span>
+                  <span class="muted">[RELEASE] Claimed by agent on ledger 6281974 &middot; <span class="mono">tx:47212cf7e3ba...</span></span>
+                </li>
+                
+              </ul>
+            </div>
+            
+            <div class="subcard">
+              <div class="subcard-head">
+                <span class="mono"><strong>escrow-refund-10xlm</strong></span>
+                <span class="pill pill-purple">REFUNDED</span>
+              </div>
+              <p class="muted">Amount: <strong>10.0000000 XLM</strong>
+                 &middot; Balance ID: <span class="mono">0000000063d1277e7540...</span></p>
+              <ul class="history-list">
+                
+                <li>
+                  <span class="mono">1. PENDING &rarr; <strong>FUNDED</strong></span>
+                  <span class="muted">[FUND] Refund fallback locked on ledger 6281975 &middot; <span class="mono">tx:2f3b94ef2dfc...</span></span>
+                </li>
+                
+                <li>
+                  <span class="mono">2. FUNDED &rarr; <strong>DISPUTED</strong></span>
+                  <span class="muted">[DISPUTE] Task cancelled / expiry fallback triggered</span>
+                </li>
+                
+                <li>
+                  <span class="mono">3. DISPUTED &rarr; <strong>REFUNDED</strong></span>
+                  <span class="muted">[REFUND] Reclaimed by client on ledger 6281976 &middot; <span class="mono">tx:083f4681cf29...</span></span>
+                </li>
+                
+              </ul>
+            </div>
+            
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Verifiable Stellar Testnet Transaction Timeline</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th>Amount</th>
+              <th>Ledger</th>
+              <th>Tx Hash</th>
+              <th>ClaimableBalance ID</th>
+              <th>Proof Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>1. Friendbot Fund Client</strong></td>
+              <td class="mono">10000.0000000 XLM</td>
+              <td class="mono">Friendbot</td>
+              <td class="mono hash-cell" title="cba3a8b49721972b0dabf4534dcbc2a7222cea68f1c0df703eac3271f3ca3176">cba3a8b49721972b0dabf4534dcbc2a7222cea68f1c0df703eac3271f3ca3176</td>
+              <td class="mono hash-cell" title="—">—</td>
+              <td>
+                <a href="https://horizon-testnet.stellar.org/transactions/cba3a8b49721972b0dabf4534dcbc2a7222cea68f1c0df703eac3271f3ca3176" target="_blank" rel="noopener noreferrer">Horizon</a>
+                &middot;
+                <a href="https://stellar.expert/explorer/testnet/tx/cba3a8b49721972b0dabf4534dcbc2a7222cea68f1c0df703eac3271f3ca3176" target="_blank" rel="noopener noreferrer">Explorer</a>
+              </td>
+            </tr>
+            
+            <tr>
+              <td><strong>2. Friendbot Fund Agent</strong></td>
+              <td class="mono">10000.0000000 XLM</td>
+              <td class="mono">Friendbot</td>
+              <td class="mono hash-cell" title="5af38588e994a0e5c14007a1913d5974e5f83d43996c552896488318bde8cd46">5af38588e994a0e5c14007a1913d5974e5f83d43996c552896488318bde8cd46</td>
+              <td class="mono hash-cell" title="—">—</td>
+              <td>
+                <a href="https://horizon-testnet.stellar.org/transactions/5af38588e994a0e5c14007a1913d5974e5f83d43996c552896488318bde8cd46" target="_blank" rel="noopener noreferrer">Horizon</a>
+                &middot;
+                <a href="https://stellar.expert/explorer/testnet/tx/5af38588e994a0e5c14007a1913d5974e5f83d43996c552896488318bde8cd46" target="_blank" rel="noopener noreferrer">Explorer</a>
+              </td>
+            </tr>
+            
+            <tr>
+              <td><strong>3. Escrow Fund (CreateClaimableBalance)</strong></td>
+              <td class="mono">25.0000000 XLM</td>
+              <td class="mono">6281973</td>
+              <td class="mono hash-cell" title="e9fa6195980bc0c0944ebbea3a78f0944072bce229763a516c8b380e7af9157a">e9fa6195980bc0c0944ebbea3a78f0944072bce229763a516c8b380e7af9157a</td>
+              <td class="mono hash-cell" title="BAANSROUY5I4MOXB233GWZ43MUQYOSUKY4B7YLDIMWZALJ5T2AOK6TU4LQ">00000000d945d4c751c63ae1d6f66b679b6521874a8ac703fc2c6865b205a7b3d01caf4e</td>
+              <td>
+                <a href="https://horizon-testnet.stellar.org/transactions/e9fa6195980bc0c0944ebbea3a78f0944072bce229763a516c8b380e7af9157a" target="_blank" rel="noopener noreferrer">Horizon</a>
+                &middot;
+                <a href="https://stellar.expert/explorer/testnet/tx/e9fa6195980bc0c0944ebbea3a78f0944072bce229763a516c8b380e7af9157a" target="_blank" rel="noopener noreferrer">Explorer</a>
+              </td>
+            </tr>
+            
+            <tr>
+              <td><strong>4. Escrow Release (ClaimClaimableBalance)</strong></td>
+              <td class="mono">25.0000000 XLM</td>
+              <td class="mono">6281974</td>
+              <td class="mono hash-cell" title="47212cf7e3ba4d61ec3c0d13f8d1e36ec5f18be54c5af018b9a7c7f5bd2962ef">47212cf7e3ba4d61ec3c0d13f8d1e36ec5f18be54c5af018b9a7c7f5bd2962ef</td>
+              <td class="mono hash-cell" title="BAANSROUY5I4MOXB233GWZ43MUQYOSUKY4B7YLDIMWZALJ5T2AOK6TU4LQ">00000000d945d4c751c63ae1d6f66b679b6521874a8ac703fc2c6865b205a7b3d01caf4e</td>
+              <td>
+                <a href="https://horizon-testnet.stellar.org/transactions/47212cf7e3ba4d61ec3c0d13f8d1e36ec5f18be54c5af018b9a7c7f5bd2962ef" target="_blank" rel="noopener noreferrer">Horizon</a>
+                &middot;
+                <a href="https://stellar.expert/explorer/testnet/tx/47212cf7e3ba4d61ec3c0d13f8d1e36ec5f18be54c5af018b9a7c7f5bd2962ef" target="_blank" rel="noopener noreferrer">Explorer</a>
+              </td>
+            </tr>
+            
+            <tr>
+              <td><strong>5. Escrow Refund Lock (CreateClaimableBalance)</strong></td>
+              <td class="mono">10.0000000 XLM</td>
+              <td class="mono">6281975</td>
+              <td class="mono hash-cell" title="2f3b94ef2dfc771de2775d3ddb0cb776db245e9c987c0861a7dc63f773ccde03">2f3b94ef2dfc771de2775d3ddb0cb776db245e9c987c0861a7dc63f773ccde03</td>
+              <td class="mono hash-cell" title="BAAGHUJHPZ2UAJXDFYTMK7Q4ZVSKTJG6SKX32E5NZHYQGOMZ2H4CGZEKKA">0000000063d1277e754026e32e26c57e1ccd64a9a4de92afbd13adc9f1033999d1f82364</td>
+              <td>
+                <a href="https://horizon-testnet.stellar.org/transactions/2f3b94ef2dfc771de2775d3ddb0cb776db245e9c987c0861a7dc63f773ccde03" target="_blank" rel="noopener noreferrer">Horizon</a>
+                &middot;
+                <a href="https://stellar.expert/explorer/testnet/tx/2f3b94ef2dfc771de2775d3ddb0cb776db245e9c987c0861a7dc63f773ccde03" target="_blank" rel="noopener noreferrer">Explorer</a>
+              </td>
+            </tr>
+            
+            <tr>
+              <td><strong>6. Escrow Refund Claim (ClaimClaimableBalance)</strong></td>
+              <td class="mono">10.0000000 XLM</td>
+              <td class="mono">6281976</td>
+              <td class="mono hash-cell" title="083f4681cf29b302fb3bb1febeee0c73fdf07882a0bd42a64283d5648973c1e9">083f4681cf29b302fb3bb1febeee0c73fdf07882a0bd42a64283d5648973c1e9</td>
+              <td class="mono hash-cell" title="BAAGHUJHPZ2UAJXDFYTMK7Q4ZVSKTJG6SKX32E5NZHYQGOMZ2H4CGZEKKA">0000000063d1277e754026e32e26c57e1ccd64a9a4de92afbd13adc9f1033999d1f82364</td>
+              <td>
+                <a href="https://horizon-testnet.stellar.org/transactions/083f4681cf29b302fb3bb1febeee0c73fdf07882a0bd42a64283d5648973c1e9" target="_blank" rel="noopener noreferrer">Horizon</a>
+                &middot;
+                <a href="https://stellar.expert/explorer/testnet/tx/083f4681cf29b302fb3bb1febeee0c73fdf07882a0bd42a64283d5648973c1e9" target="_blank" rel="noopener noreferrer">Explorer</a>
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Automated Offline Audit Verification</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Check</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><span class="pill pill-ok">PASS</span></td>
+              <td class="mono">zero_secret_leakage</td>
+              <td>No Stellar S... secret seeds found in receipt payload</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill pill-ok">PASS</span></td>
+              <td class="mono">schema_top_level</td>
+              <td>Top-level network, horizon_url, accounts, and transactions present</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill pill-ok">PASS</span></td>
+              <td class="mono">public_key_strkey</td>
+              <td>Valid distinct Ed25519 public keys (GCQVBHDV... / GAMZCEYM...)</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill pill-ok">PASS</span></td>
+              <td class="mono">transaction_hashes_and_urls</td>
+              <td>All 6 transactions have valid 64-hex hashes and Horizon/Explorer URLs</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill pill-ok">PASS</span></td>
+              <td class="mono">claimable_balance_linkage</td>
+              <td>ClaimableBalance IDs verified &amp; linked (release=00000000d945d4c7..., refund=0000000063d1277e...)</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill pill-ok">PASS</span></td>
+              <td class="mono">ledger_monotonicity</td>
+              <td>Monotonic escrow ledger sequence: escrow_fund@6281973 -&gt; escrow_release@6281974 -&gt; escrow_refund_lock@6281975 -&gt; escrow_refund_claim@6281976</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill pill-ok">PASS</span></td>
+              <td class="mono">stroop_balance_conservation</td>
+              <td>Stroop conservation verified: client delta -25.0000300 XLM (-25.0000000 escrow - 0.0000300 fees), agent delta +24.9999900 XLM (+25.0000000 escrow - 0.0000100 fee)</td>
+            </tr>
+            
+            <tr>
+              <td><span class="pill pill-ok">PASS</span></td>
+              <td class="mono">state_machine_reconstruction</td>
+              <td>Reconstructed 2 terminal escrow contracts: escrow-release-25xlm=RELEASED, escrow-refund-10xlm=REFUNDED</td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      Generated locally by <strong>stellar-agent-escrow</strong> &middot; Stellar Hacks: Full Orbit
+    </footer>
+  </div>
+</body>
+</html>
